@@ -141,7 +141,7 @@ The app is offline-first, but three features cross a network trust boundary into
 
 ### Baseline threat model (STRIDE-lite)
 
-- **Spoofing:** The anon key is public; possession is not authorization. Every write is gated by RLS bound to `auth.uid()` (authenticated surfaces) or a validated session token (guest surface). A Guest is unauthenticated and unattributable — controls bind to the token, never to a claimed identity (see [`CONTEXT.md` → Guest](../forkit-source/CONTEXT.md)).
+- **Spoofing:** The anon key is public; possession is not authorization. Every write is gated by RLS bound to `auth.uid()` (authenticated surfaces) or a validated session token (guest surface). A Guest is unauthenticated and unattributable — controls bind to the token, never to a claimed identity (see [`GLOSSARY.md` → Guest](../forkit-source/GLOSSARY.md)).
 - **Tampering:** Client-supplied `updated_at` drives LWW conflict resolution and is forgeable. A Postgres trigger rejects any `updated_at` beyond `now()` + a small skew allowance (~5 min), defeating max-value poisoning while preserving legitimate offline-before-online ordering. See ADR-0004.
 - **Repudiation:** Accepted for guest writes by design — Guests are anonymous. Authenticated writes carry `auth.uid()` + `updated_by_device_id`.
 - **Information disclosure:** RLS `USING` clauses (not only `WITH CHECK`) scope every read; hidden/flagged community rows are filtered **server-side** and never shipped to clients.
